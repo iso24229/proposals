@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Browse the register
+    url: https://www.iso24229.org/register
+    about: Search the existing register before submitting, to confirm your system isn't already registered.
+  - name: Process documentation
+    url: https://www.iso24229.org/about/apply
+    about: How proposals move from submission through Advisory Group deliberation to the register.
+  - name: Questions / clarifications
+    url: https://github.com/iso24229/proposals/discussions
+    about: Ask the RA a question that isn't a proposal.

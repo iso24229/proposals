@@ -1,0 +1,83 @@
+name: Mirror ready proposal to AG decisions
+
+# When the RA labels a proposal `status:ready-for-AG`, automatically
+# create a corresponding issue in the private `iso24229/decisions` repo
+# where the Advisory Group deliberates. The decisions repo is the only
+# place the deliberation + voting lives; the outcome is posted back here
+# by a counterpart workflow in that repo.
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  mirror:
+    if: github.event.label.name == 'status:ready-for-AG'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.ISO24229_CI_PAT_TOKEN }}
+          script: |
+            const issue = context.payload.issue;
+            const proposalUrl = issue.html_url;
+            const proposalNum = issue.number;
+
+            // Build the deliberation issue body
+            const body = [
+              `# Advisory Group deliberation`,
+              ``,
+              `**Source proposal**: ${proposalUrl}`,
+              `**Submitter**: @${issue.user.login}`,
+              `**Submitted**: ${issue.created_at}`,
+              `**Ready for AG**: ${new Date().toISOString().slice(0, 10)}`,
+              ``,
+              `---`,
+              ``,
+              `${issue.body}`,
+              ``,
+              `---`,
+              ``,
+              `## AG deliberation (private)`,
+              ``,
+              `Use this space for discussion, questions for the submitter (post those on the source proposal), and voting.`,
+              ``,
+              `### Voting`,
+              ``,
+              `- [ ] AG member 1`,
+              `- [ ] AG member 2`,
+              `- [ ] AG member 3`,
+              `- [ ] AG member 4`,
+              ``,
+              `Decision rule: as a rule, by consensus. If a vote is needed, the decision is approved when more than two-thirds of members vote for it.`,
+              ``,
+              `### Outcome`,
+              ``,
+              `When the decision is final, add one of:`,
+              `- \`status:AG-approved\` — auto-imports to the register and notifies the submitter`,
+              `- \`status:AG-rejected\` — auto-closes the proposal and notifies the submitter`,
+            ].join('\n');
+
+            const created = await github.rest.issues.create({
+              owner: 'iso24229',
+              repo: 'decisions',
+              title: `[Deliberation] Proposal #${proposalNum}: ${issue.title}`,
+              body,
+              labels: ['type:system-proposal', 'status:under-deliberation'],
+            });
+
+            // Post a link-back comment on the public proposal
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: proposalNum,
+              body: [
+                `Forwarded to the Advisory Group for deliberation.`,
+                ``,
+                `The deliberation itself (including voting) is private; only the outcome will be posted here. The AG meets bimonthly — expect a decision within ~60 days.`,
+              ].join('\n'),
+            });

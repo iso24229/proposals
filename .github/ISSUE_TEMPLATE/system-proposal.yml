@@ -1,0 +1,386 @@
+name: System Code Proposal
+description: Propose a new written language conversion system for the ISO 24229 register
+title: "[Proposal] <system name>"
+labels: ["type:system-proposal", "status:received"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ISO 24229 system-code proposal
+
+        Thank you for proposing a new conversion system. Please fill out
+        every required field below — incomplete proposals will be returned
+        for clarification before reaching the Advisory Group.
+
+        **Before you start**: search the [existing register](https://www.iso24229.org/register)
+        to confirm your system isn't already registered.
+
+        **Process**:
+        1. The Registration Authority (RA) reviews your proposal for completeness and posts any clarifying questions as comments here.
+        2. The Advisory Group (AG) deliberates **privately** and votes.
+        3. The outcome is posted **publicly** on this issue.
+        4. If approved, the system enters the register with `registrationStatus: proposed` for a public review period, then transitions to `accepted`.
+
+        See [the full process documentation](https://www.iso24229.org/about/apply).
+
+        **Privacy**: this proposal is public. Your GitHub username is your
+        identity. The AG's deliberation (including voting) happens in a
+        separate private repo — only the outcome appears here.
+
+        **File uploads**: drag-and-drop files (PDFs, images) into any
+        textarea. Useful for attaching excerpts of the specification that
+        the AG needs to verify the rules.
+
+  # ── Submitter ──────────────────────────────────────────────
+  - type: markdown
+    attributes:
+      value: "## Submitter"
+
+  - type: input
+    id: submitter-name
+    attributes:
+      label: Your name
+      placeholder: Jane Doe
+    validations:
+      required: true
+
+  - type: input
+    id: submitter-org
+    attributes:
+      label: Organization (optional)
+      placeholder: e.g. Library of Congress, BGN, a national library
+    validations:
+      required: false
+
+  - type: dropdown
+    id: submitter-role
+    attributes:
+      label: Your relationship to the proposed authority
+      description: |
+        To protect register integrity, only authorized representatives
+        of an approved authority may propose systems for that authority.
+        Anyone may propose for the Varia authority or for a new authority.
+      options:
+        - "I am the authority, or an authorized representative of the authority"
+        - "I am an interested third party proposing for an approved authority (the AG will request sign-off from the authority)"
+        - "I am proposing for the Varia authority (Var)"
+        - "I am proposing a NEW authority alongside this system"
+    validations:
+      required: true
+
+  # ── Authority ──────────────────────────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## Authority
+
+        Every conversion system belongs to an authority. Type the
+        authority identifier below — see the [authorities directory](https://www.iso24229.org/register/authority)
+        for the list of approved authorities.
+
+  - type: input
+    id: authority
+    attributes:
+      label: Authority identifier
+      description: |
+        Existing approved authority (e.g. `ALA-LC`, `BGN-PCGN`, `UN`),
+        OR `Var` for Varia, OR leave blank if proposing a new authority.
+      placeholder: ALA-LC
+    validations:
+      required: false
+
+  - type: textarea
+    id: new-authority
+    attributes:
+      label: New authority information (only if proposing a new authority)
+      description: |
+        Provide:
+        - Full authority name
+        - Proposed short identifier (3–16 characters, e.g. `FOO`)
+        - Country (if national, ISO 3166-1 alpha-2)
+        - Official contact email
+        - One-sentence justification
+
+        The AG allocates the final identifier at its discretion.
+      placeholder: |
+        Name: ...
+        Identifier: ...
+        Country: ...
+        Contact email: ...
+        Justification: ...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Authorization
+      options:
+        - label: I confirm I am authorized to submit on behalf of the chosen authority, OR I am proposing for Varia, OR I am proposing a new authority.
+          required: true
+
+  # ── System identification ──────────────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## System identification
+
+        The four-segment code is built as:
+        `<authority>:<source-spelling>:<target-script-or-spelling>:<identifying-segment>`
+
+        For example, `alalc:amh-Ethi:Latn:2011`.
+
+  - type: input
+    id: source-language
+    attributes:
+      label: Source language (ISO 639 code)
+      description: Three-letter code. Look up at https://www.iso24229.org/register/iso639/<code>
+      placeholder: amh
+    validations:
+      required: true
+
+  - type: input
+    id: source-script
+    attributes:
+      label: Source script (ISO 15924 code)
+      description: Four-letter title-case code. Look up at https://www.iso24229.org/register/iso15924/<code>
+      placeholder: Ethi
+    validations:
+      required: true
+
+  - type: input
+    id: source-country
+    attributes:
+      label: Source country (optional, ISO 3166-1 alpha-2)
+      placeholder: ET
+    validations:
+      required: false
+
+  - type: input
+    id: target-script
+    attributes:
+      label: Target script (ISO 15924 code)
+      description: Usually `Latn` for romanizations.
+      placeholder: Latn
+    validations:
+      required: true
+
+  - type: input
+    id: identifying-segment
+    attributes:
+      label: Identifying segment
+      description: |
+        The fourth segment of the code — usually the year of the
+        specification (e.g. `2011`), but may include version or
+        short-name info (e.g. `9-1995`, `WG-1912`, `jp-2012`).
+      placeholder: "2011"
+    validations:
+      required: true
+
+  - type: input
+    id: system-name
+    attributes:
+      label: System name (human-readable)
+      description: Full title as it should appear in the register.
+      placeholder: ALA-LC Romanization Table -- Amharic (2011)
+    validations:
+      required: true
+
+  - type: textarea
+    id: abstract
+    attributes:
+      label: Abstract
+      description: One or two sentences describing the conversion system.
+      placeholder: ALA-LC Romanization of Amharic (2011) — the Library of Congress's standard table for converting Amharic (Ethiopic script) to Latin script.
+    validations:
+      required: true
+
+  # ── Defining reference ─────────────────────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## Defining reference
+
+        The **defining reference** is the authoritative document that
+        specifies this conversion system (e.g. the ALA-LC Romanization
+        Tables for an ALA-LC system, ISO 9:1995 for the ISO 9 system).
+
+        Without a defining reference, the system cannot be registered.
+
+        Drag-and-drop PDF or image excerpts of the relevant specification
+        pages into the textarea below — this helps the AG verify the
+        rules quickly.
+
+  - type: input
+    id: ref-title
+    attributes:
+      label: Defining reference — title
+      placeholder: ALA-LC Romanization Tables: Transliteration Schemes for Non-Roman Scripts
+    validations:
+      required: true
+
+  - type: input
+    id: ref-publisher
+    attributes:
+      label: Defining reference — publisher
+      placeholder: The Library of Congress
+    validations:
+      required: true
+
+  - type: input
+    id: ref-date
+    attributes:
+      label: Defining reference — date
+      placeholder: "1997"
+    validations:
+      required: true
+
+  - type: input
+    id: ref-url
+    attributes:
+      label: Defining reference — URL (optional)
+      placeholder: https://www.loc.gov/catdir/cpso/roman.html
+    validations:
+      required: false
+
+  - type: textarea
+    id: ref-excerpt
+    attributes:
+      label: Specification excerpt (optional)
+      description: Drag-and-drop a PDF or image of the relevant page(s) showing the conversion rules.
+    validations:
+      required: false
+
+  # ── Demonstrative usage (3 required) ───────────────────────
+  - type: markdown
+    attributes:
+      value: |
+        ## Demonstrative usage
+
+        Provide **at least three (3) independent public sources** that
+        demonstrably use this conversion system. This is the primary
+        evidence of usage justifying the registration.
+
+        - **Valid**: library catalogues, gazetteers, academic publications, government style guides, software localisation projects.
+        - **Invalid**: the authority's own documentation, your own work, personal blog posts, marketing pages — these don't count toward the three required sources.
+
+        For each source: provide the title, URL or citation, and a
+        one-sentence description of how it uses the system. Drag-and-drop
+        screenshots or PDF excerpts as supporting evidence if the source
+        is hard to verify online.
+
+  - type: textarea
+    id: demo-1
+    attributes:
+      label: Demonstrative source 1
+      placeholder: |
+        Title: ...
+        URL: ...
+        Usage (one sentence): ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: demo-2
+    attributes:
+      label: Demonstrative source 2
+      placeholder: |
+        Title: ...
+        URL: ...
+        Usage (one sentence): ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: demo-3
+    attributes:
+      label: Demonstrative source 3
+      placeholder: |
+        Title: ...
+        URL: ...
+        Usage (one sentence): ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: demo-extra
+    attributes:
+      label: Additional demonstrative sources (optional)
+    validations:
+      required: false
+
+  # ── Justification ──────────────────────────────────────────
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justification
+      description: |
+        Why does this system need an ISO 24229 code? What problem does
+        assigning a code solve, and who benefits? (3–5 sentences.)
+      placeholder: |
+        This system is in active use by [libraries / gazetteers / etc.].
+        Without an ISO 24229 code, the system is referenced inconsistently
+        across databases: ...
+        Assigning a code will ...
+    validations:
+      required: true
+
+  # ── Examples ───────────────────────────────────────────────
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example conversions
+      description: |
+        Provide at least one example showing how the system converts
+        source text to target text. One per line, format:
+        `<input> → <output>` (optional remark in parentheses).
+        Unicode is supported.
+      placeholder: |
+        አማርኛ → amarəñña
+        መጽሐፍ → mäs'ḥaf
+    validations:
+      required: true
+
+  # ── Relations (optional) ───────────────────────────────────
+  - type: textarea
+    id: relations
+    attributes:
+      label: Relations to other systems (optional)
+      description: |
+        Cite by code, one relation per line.
+        Allowed types: `supersedes`, `supersededBy`, `basedOn`,
+        `basisFor`, `aliasOf`, `adoptedFrom`, `relatedTo`.
+      placeholder: |
+        supersedes: alalc:amh-Ethi:Latn:1997
+        basedOn: iso:amh-Ethi:Latn:7-1984
+    validations:
+      required: false
+
+  # ── Submission terms ───────────────────────────────────────
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Submission terms
+      options:
+        - label: I confirm the information above is accurate to the best of my knowledge.
+          required: true
+        - label: I understand the AG may reject this proposal, and that rejection does not result in a register entry.
+          required: true
+        - label: I understand this proposal is public, but the AG's deliberation (including voting) is private.
+          required: true
+        - label: I understand I will be @mentioned on this issue for any RA questions, and that I need GitHub notifications enabled to receive them.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        After submission:
+        1. The RA reviews for completeness within 14 days.
+        2. The AG deliberates at its next bimonthly meeting.
+        3. You are @mentioned with the decision.
+
+        If approved, the system appears on
+        [www.iso24229.org](https://www.iso24229.org) with
+        `registrationStatus: proposed`.
