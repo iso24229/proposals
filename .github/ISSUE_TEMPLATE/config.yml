@@ -1,5 +1,8 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
+  - name: Interactive submission form (recommended)
+    url: https://www.iso24229.org/about/apply/submit
+    about: Fill out a validated interactive form that generates ready-to-paste markdown with a SHA-256 integrity checksum.
   - name: Browse the register
     url: https://www.iso24229.org/register
     about: Search the existing register before submitting, to confirm your system isn't already registered.
