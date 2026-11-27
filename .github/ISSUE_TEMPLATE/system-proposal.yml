@@ -378,7 +378,9 @@ body:
 
         After submission:
         1. The RA reviews for completeness within 14 days.
-        2. The AG deliberates at its next bimonthly meeting.
+        2. The AG deliberates asynchronously; expect a decision within ~60 days
+           of the proposal being declared ready for the AG, and at the latest
+           at its next quarterly meeting.
         3. You are @mentioned with the decision.
 
         If approved, the system appears on

@@ -78,6 +78,6 @@ jobs:
               body: [
                 `Forwarded to the Advisory Group for deliberation.`,
                 ``,
-                `The deliberation itself (including voting) is private; only the outcome will be posted here. The AG meets bimonthly — expect a decision within ~60 days.`,
+                `The deliberation itself (including voting) is private; only the outcome will be posted here. The AG meets quarterly — expect a decision within ~60 days.`,
               ].join('\n'),
             });
