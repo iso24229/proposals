@@ -356,6 +356,23 @@ body:
     validations:
       required: false
 
+  # ── Approval criteria (per AG decision, 2026-11-27) ───────
+  - type: checkboxes
+    id: approval-criteria
+    attributes:
+      label: Approval criteria
+      description: |
+        The Advisory Group registers a system that meets the criteria below.
+        Where the authority is registered (or you are the authority), the
+        simplified criteria apply and the third checkbox is not required.
+      options:
+        - label: "Legitimacy: the system has a recognized defining authority or a published specification (provided above)."
+          required: true
+        - label: "Documented use: the three demonstrative sources are public, and are independent of both me and the authority."
+          required: true
+        - label: "Simplified criteria: my authority is already registered in ISO 24229 (or I am the authority), and I am authorized to propose on its behalf."
+          required: false
+
   # ── Submission terms ───────────────────────────────────────
   - type: checkboxes
     id: terms

@@ -1,0 +1,179 @@
+name: Authority proposal
+description: Propose a new conversion system authority for the ISO 24229 register.
+title: "[Authority Proposal] "
+labels: ["type:authority-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a conversion system authority. The Advisory
+        Group (AG) registers authorities that meet the competency criteria
+        of ISO 24229 §5.2, and allocates the final identifier at its
+        discretion. Prefer the
+        [interactive form](https://www.iso24229.org/about/apply/submit-authority) —
+        it validates as you type and adds an integrity checksum.
+
+  - type: input
+    id: submitter-name
+    attributes:
+      label: Your name
+    validations:
+      required: true
+
+  - type: input
+    id: submitter-org
+    attributes:
+      label: Organization (optional)
+    validations:
+      required: false
+
+  - type: dropdown
+    id: submitter-role
+    attributes:
+      label: Your relationship to the proposed authority
+      options:
+        - I am the authority itself (or its official representative)
+        - I am proposing on behalf of the authority with their knowledge
+        - I am an interested third party nominating this authority
+    validations:
+      required: true
+
+  - type: input
+    id: auth-name
+    attributes:
+      label: Full authority name
+      placeholder: e.g. UNGEGN Working Group on Romanization Systems
+    validations:
+      required: true
+
+  - type: input
+    id: auth-id
+    attributes:
+      label: Proposed short identifier
+      description: 2–16 characters, letters/digits/hyphens, starting with a letter. The AG allocates the final identifier at its discretion.
+      placeholder: e.g. ungeg, BGN-PCGN, UN
+    validations:
+      required: true
+
+  - type: input
+    id: auth-country
+    attributes:
+      label: Country (if national, ISO 3166-1 alpha-2)
+      description: Leave blank if the authority is international.
+      placeholder: e.g. TW, US, GB
+    validations:
+      required: false
+
+  - type: textarea
+    id: auth-abstract
+    attributes:
+      label: Abstract
+      description: One or two sentences describing the authority and its remit.
+    validations:
+      required: true
+
+  - type: input
+    id: contact-email
+    attributes:
+      label: Official contact email
+      description: The AG verifies this contact before approving the authority.
+    validations:
+      required: true
+
+  - type: input
+    id: contact-url
+    attributes:
+      label: Official website (optional)
+    validations:
+      required: false
+
+  - type: textarea
+    id: postal-address
+    attributes:
+      label: Postal address (optional)
+      placeholder: |
+        Street
+        City, Postal code
+        Country
+    validations:
+      required: false
+
+  - type: textarea
+    id: authorised-persons
+    attributes:
+      label: Authorised persons (exactly two, per Annex A)
+      description: Every authority designates exactly two persons who can submit changes on its behalf. One block per person.
+      placeholder: |
+        Person 1 — Name: …, Role: …, Email: …
+        Person 2 — Name: …, Role: …, Email: …
+    validations:
+      required: true
+
+  - type: textarea
+    id: demonstrative-systems
+    attributes:
+      label: Demonstrative systems
+      description: |
+        At least one written language conversion system that this authority
+        manages (or intends to register once approved). The AG uses this to
+        verify competency per ISO 24229 §5.2.
+      placeholder: |
+        System 1 — Name: …, Specification: …
+        System 2 (optional) — Name: …, Specification: …
+    validations:
+      required: true
+
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justification
+      description: |
+        3–6 sentences. What is the authority's remit? What systems does it
+        manage or intend to manage? Why is an ISO 24229 authority identifier
+        needed, and who benefits?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: approval-criteria
+    attributes:
+      label: Approval criteria
+      description: ISO 24229 §5.2 competency — a recognized institution with standardized processes for managing conversion systems.
+      options:
+        - label: "Planning: the authority has a standardized process for designing and defining written language conversion systems."
+          required: true
+        - label: "Change management: changes to its conversion systems are planned and announced."
+          required: true
+        - label: "Dissemination (recommended): the authority publicly announces its systems and allows public review before enactment."
+          required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Submission terms
+      options:
+        - label: I confirm the information above is accurate to the best of my knowledge.
+          required: true
+        - label: I understand the AG may reject this proposal, and that rejection does not result in a register entry.
+          required: true
+        - label: I understand this proposal is public, but the AG's deliberation (including voting) is private.
+          required: true
+        - label: I understand I will be @mentioned on this issue for any RA questions, and that I need GitHub notifications enabled to receive them.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        After submission:
+        1. The RA reviews for completeness within 14 days.
+        2. The AG deliberates asynchronously; expect a decision within ~60 days
+           of the proposal being declared ready for the AG, and at the latest
+           at its next quarterly meeting.
+        3. You are @mentioned with the decision.
+
+        If approved, the authority appears on
+        [www.iso24229.org](https://www.iso24229.org) with
+        `registrationStatus: proposed`, and can then register systems under
+        its own identifier.

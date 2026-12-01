@@ -26,6 +26,7 @@ jobs:
             const issue = context.payload.issue;
             const proposalUrl = issue.html_url;
             const proposalNum = issue.number;
+            const isAuthority = /proposal-type:\s*authority/.test(issue.body || '');
 
             // Build the deliberation issue body
             const body = [
@@ -44,20 +45,17 @@ jobs:
               ``,
               `## AG deliberation (private)`,
               ``,
-              `Use this space for discussion, questions for the submitter (post those on the source proposal), and voting.`,
+              `Use this space for discussion. Questions for the submitter go on the source proposal.`,
               ``,
               `### Voting`,
               ``,
-              `- [ ] AG member 1`,
-              `- [ ] AG member 2`,
-              `- [ ] AG member 3`,
-              `- [ ] AG member 4`,
+              `Each member posts a comment stating their position — approve, reject, or abstain — from their own GitHub account. Comment authorship is the verifiable record of who approved.`,
               ``,
-              `Decision rule: as a rule, by consensus. If a vote is needed, the decision is approved when more than two-thirds of members vote for it.`,
+              `As a rule the AG decides by consensus. If a count is needed, the decision is approved when more than two-thirds of members vote for it.`,
               ``,
               `### Outcome`,
               ``,
-              `When the decision is final, add one of:`,
+              `When the decision is final, the convenor applies one of:`,
               `- \`status:AG-approved\` — auto-imports to the register and notifies the submitter`,
               `- \`status:AG-rejected\` — auto-closes the proposal and notifies the submitter`,
             ].join('\n');
@@ -67,7 +65,7 @@ jobs:
               repo: 'decisions',
               title: `[Deliberation] Proposal #${proposalNum}: ${issue.title}`,
               body,
-              labels: ['type:system-proposal', 'status:under-deliberation'],
+              labels: [isAuthority ? 'type:authority-proposal' : 'type:system-proposal', 'status:under-deliberation'],
             });
 
             // Post a link-back comment on the public proposal
